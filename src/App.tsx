@@ -5,12 +5,11 @@ import { TopicHub } from './components/TopicHub';
 import type { Section } from './components/SectionHeader';
 import { siteConfig } from './config';
 import { artworks } from './artworks';
-const Viewer=lazy(()=>import('./components/ScrollViewer').then(m=>({default:m.ScrollViewer})));
 const Models=lazy(()=>import('./components/ModelGallery').then(m=>({default:m.ModelGallery})));
 const Library=lazy(()=>import('./components/MaterialLibrary').then(m=>({default:m.MaterialLibrary})));
 type Page='opening'|Section;
 type Theme='ink'|'silk';
-const route=():Page=>{const key=location.hash.replace(/^#\/?/,'');return ['hub','models','scrolls','library'].includes(key)?key as Section:'opening';};
+const route=():Page=>{const key=location.hash.replace(/^#\/?/,'');return ['hub','models','library'].includes(key)?key as Section:'opening';};
 const readTheme=():Theme=>{try{return localStorage.getItem('shanshui-theme')==='silk'?'silk':'ink';}catch{return 'ink';}};
 export function App({onEnter}:{onEnter?:()=>void}={}){
  const [page,setPage]=useState<Page>(route),[theme,setTheme]=useState<Theme>(readTheme),[transition,setTransition]=useState(false);
@@ -49,11 +48,10 @@ export function App({onEnter}:{onEnter?:()=>void}={}){
   </main>}
   {page==='hub'&&<TopicHub navigate={navigate} onOpening={opening}/>}
   <Suspense fallback={<div className="section-loading" role="status">正在展开山水…</div>}>
-   {page==='scrolls'&&<Viewer onBack={()=>navigate('hub')} reduced={reduced}/>}
    {page==='models'&&<Models onBack={()=>navigate('hub')} theme={theme}/>}
    {page==='library'&&<Library onBack={()=>navigate('hub')}/>}
   </Suspense>
-  <dialog ref={dialog} className="about-dialog" onClose={()=>setInfo(false)} onCancel={()=>setInfo(false)} onClick={e=>{if(e.target===e.currentTarget)setInfo(false);}}><div className="about-content"><button className="close-button" onClick={()=>setInfo(false)} aria-label="关闭关于山水">×</button><MountainMark/><h2>山水</h2><p>入一境，观一卷，拾一方山水。</p><p>馆藏画卷来源列于画面下方。生成山水源自 {'{Shan, Shui}*'}；水墨交互由 Art-Of-Ink 的 PixelFlow 实现移植。</p><div className="source-links"><a href="https://github.com/clouder118/Art-Of-Ink" target="_blank" rel="noreferrer">水墨交互来源</a><a href="/LICENSE-PixelFlow.txt" target="_blank" rel="noreferrer">PixelFlow 许可</a><a href="/LICENSE-shan-shui.txt" target="_blank" rel="noreferrer">绘景许可</a></div></div></dialog>
+  <dialog ref={dialog} className="about-dialog" onClose={()=>setInfo(false)} onCancel={()=>setInfo(false)} onClick={e=>{if(e.target===e.currentTarget)setInfo(false);}}><div className="about-content"><button className="close-button" onClick={()=>setInfo(false)} aria-label="关闭关于山水">×</button><MountainMark/><h2>山水</h2><p>入一境，观一卷，拾一方山水。</p><p>馆藏画卷来源列于画面下方；收藏条目保留原始出处与作者。</p></div></dialog>
  </div>;
 }
 

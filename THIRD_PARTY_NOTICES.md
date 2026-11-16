@@ -1,26 +1,5 @@
 # Third-party notices
 
-## Shan Shui
-
-- Source: https://github.com/Megaemce/shan_shui
-- Original author: Lingdong Huang (2018)
-- React/TypeScript implementation: Megaemce; lineage also credits RedContritio
-- Vendored revision: 312ea4e6a5f7cc54786562c5bd7a8713065235c8
-- License: MIT; full notice in public/LICENSE-shan-shui.txt
-
-Original geometry, configuration, and utility code remains in src/vendor/shan-shui. A dedicated Worker generates one intact scene from a stable seed; compressed stills provide an immediate fallback. The original upstream application UI is not used.
-
-## Art-Of-Ink / PixelFlow
-
-- Interaction reference: https://github.com/clouder118/Art-Of-Ink
-- Reference revision: 5584553f3ab070b95508e214a9277fa031476d0f
-- Fluid shader source: https://github.com/diwi/PixelFlow
-- PixelFlow author: Thomas Diewald
-- PixelFlow revision: 3db49397164bc76373ff7e15c0a31dadb0037801
-- Shader license: MIT; full notice in public/LICENSE-PixelFlow.txt
-
-The Processing runtime is replaced by our TypeScript WebGL 2 host. PixelFlow shaders retain their copyright headers; GLSL versions, precision and strict float literals are adapted for browsers. Art-Of-Ink's source-density mixing shader also retains its PixelFlow notice. The reference parameters and held-pointer velocity / temperature interaction are preserved, with bounded viewport simulation resolution. The reference repository's music and painting are not bundled. See src/vendor/art-of-ink/README.md.
-
 ## Collection images
 
 - Wang Ximeng, A Thousand Li of Rivers and Mountains, Northern Song. Palace Museum: https://intl.dpm.org.cn/Ceramics/518.html . Display image from the museum's public digital collection CDN. Source attributed below the viewer. No claim to ownership of the museum's digital image or an unrestricted commercial license.
@@ -41,7 +20,7 @@ Opening-wall motion is inspired by https://ip.e-dunhuang.com/ without bundling i
 
 ## Other software
 
-React (MIT), Three.js (MIT), Vite (MIT), TypeScript (Apache-2.0), tsx (MIT), sharp (Apache-2.0). Dependency licenses remain in their installed packages.
+React (MIT), Three.js (MIT), Vite (MIT), TypeScript (Apache-2.0). Dependency licenses remain in their installed packages.
 
 ## 齐伋体题名子集
 此前题签版本采用 Lingdong Huang 的齐伋体（明代凌闵刻本字形），版本 0.0.4：https://github.com/LingDong-/qiji-font 。

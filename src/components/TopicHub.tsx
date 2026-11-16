@@ -4,7 +4,6 @@ import { Arrow } from './Icons';
 
 const topics = [
  {id:'models' as const,title:'山川立境',eyebrow:'山水模型预览',description:'转身之间，换一重山色。',accent:'#8aab9b',image:'/landscapes/landscape-5.webp',position:'50%'},
- {id:'scrolls' as const,title:'山水画卷',eyebrow:'整卷浏览 · 交互拨墨',description:'循一卷山水，看墨色流动。',accent:'#90aeb0',image:'/artworks/qianli-jiangshan.webp',position:'63%'},
  {id:'library' as const,title:'山水拾藏',eyebrow:'中国山水素材库',description:'把心动的山川，慢慢收集。',accent:'#b8aa89',image:'/artworks/yangzi-river.webp',position:'65%'},
 ];
 function savedTopic(){try{const value=Number(sessionStorage.getItem('shanshui-topic'));return value>=0&&value<topics.length?value:0;}catch{return 0;}}
@@ -30,7 +29,7 @@ export function TopicHub({navigate,onOpening}:{navigate:(section:Section)=>void;
   </div>
   <footer className="chapter-navigation" aria-label="专题切换">
    <span className="chapter-hint">滚动或滑动，换一方山水</span>
-   <div className="chapter-switch"><button onClick={()=>step(-1)} aria-label="上一个专题"><Arrow direction="left"/></button><span aria-label={'第'+(active+1)+'个专题，共3个'}>{String(active+1).padStart(2,'0')}<i/>03</span><button onClick={()=>step(1)} aria-label="下一个专题"><Arrow/></button></div>
+   <div className="chapter-switch"><button onClick={()=>step(-1)} aria-label="上一个专题"><Arrow direction="left"/></button><span aria-label={'第'+(active+1)+'个专题，共'+topics.length+'个'}>{String(active+1).padStart(2,'0')}<i/>{String(topics.length).padStart(2,'0')}</span><button onClick={()=>step(1)} aria-label="下一个专题"><Arrow/></button></div>
 
   </footer>
  </main>;

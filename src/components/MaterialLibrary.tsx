@@ -3,7 +3,7 @@ import {artworks} from '../artworks';
 import {collectionMaterials,type Material} from '../materials';
 import {SectionHeader} from './SectionHeader';
 import {MaterialPreview} from './MaterialPreview';
-const builtIn:Material[]=[...collectionMaterials,...artworks.map(work=>({id:work.id,title:work.title,kind:'画卷' as const,source:work.source,url:work.sourceUrl,description:work.description,image:work.src})),{id:'art-of-ink',title:'Art-Of-Ink',kind:'工具',source:'clouder118 · GitHub',url:'https://github.com/clouder118/Art-Of-Ink',description:'让图像进入流体，探索水墨交互的开源作品。',image:'/landscapes/landscape-2.webp'}];
+const builtIn:Material[]=[...collectionMaterials,...artworks.map(work=>({id:work.id,title:work.title,kind:'画卷' as const,source:work.source,url:work.sourceUrl,description:work.description,image:work.src}))];
 export function normalizeSourceUrl(value:string){const url=new URL(value.trim());if(!['https:','http:'].includes(url.protocol))throw new Error('请输入 http 或 https 素材链接。');return url.href;}
 function read<T>(key:string,fallback:T):T{try{const value=localStorage.getItem(key);return value?JSON.parse(value) as T:fallback;}catch{return fallback;}}
 export function MaterialLibrary({onBack}:{onBack:()=>void}){
